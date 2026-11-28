@@ -1,0 +1,22 @@
+# data and machine-specific files stay out of git
+brain.db
+brain.db-*
+*.db
+backups/
+inbox/
+models/
+static/
+venv/
+__pycache__/
+*.pyc
+config.env
+redact-hashes.txt
+ollama-check.txt
+work/
+
+# Local project labels, migration notes, and publish configuration
+/projects.local.json
+/publish-blocklist.txt
+/HANDOFF-*.md
+/MEMORY-RULES.md
+/seed-lessons.json*

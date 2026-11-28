@@ -1,0 +1,48 @@
+{
+  "markers": {
+    "acme-shuttle": "\\bacme\\b",
+    "orchard-reporting": "\\borchard\\b",
+    "demo-fleet": "\\bdemo\\s*fleet\\b",
+    "spruce-website": "spruce\\s+web|demo-r7-news",
+    "spruce-check": "spruce[- ]signal|signal\\s*check",
+    "demo-forklift": "spruce\\s+forklift|รถยก"
+  },
+  "guard_aliases": {
+    "acme": "acme-shuttle",
+    "orchard": "orchard-reporting",
+    "forklift": "demo-forklift"
+  },
+  "aliases": {
+    "acme": "acme-shuttle",
+    "orchard": "orchard-reporting"
+  },
+  "extra_markers": {
+    "spruce-website": "(?=.*spruce)(?=.*(?:ข่าว|บทความ|\\bnews\\b))"
+  },
+  "routing_parents": {
+    "acme-shuttle": "demo-fleet",
+    "orchard-reporting": "demo-fleet"
+  },
+  "context_parents": {
+    "spruce-check": "spruce-website",
+    "demo-forklift": "spruce-website"
+  },
+  "platforms": {
+    "acme-shuttle": "Demo Fleet",
+    "demo-fleet": "Demo Fleet",
+    "demo-forklift": "Spruce Labs"
+  },
+  "simulation_projects": [
+    "demo-forklift"
+  ],
+  "stop_words": [],
+  "labels": {
+    "app": {
+      "acme-shuttle": "Acme Shuttle (example)"
+    }
+  },
+  "agent_suggestions": [
+    "What are my open tasks?",
+    "Summarize the latest Acme Shuttle work."
+  ]
+}
