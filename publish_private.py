@@ -17,6 +17,7 @@ INCLUDE = (
     "brain_guard_runtime.py",
     "brain_guard_service.py",
     "digest_guard.py",
+    "experiments/synthetic_handoff.py",
     "guarded_workers.py",
     "knowledge_resolver.py",
     "project_settings.py",

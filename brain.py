@@ -1343,8 +1343,6 @@ def log_turn(user_message: str, answer_summary: str, conversation: str | None = 
 
 def search_conversations(query: str, k: int = 6, agent: str | None = None, days: int | None = None,
                          project: str | None = None) -> list[dict]:
-    import numpy as np
-
     con = db()
     where, args = ["1=1"], []
     if agent:
@@ -1359,6 +1357,8 @@ def search_conversations(query: str, k: int = 6, agent: str | None = None, days:
     if qv is not None:
         rows = con.execute(f"SELECT id, embedding FROM turns WHERE {w} AND embedding IS NOT NULL AND embed_model=?", [*args, MODEL_NAME]).fetchall()
         if rows:
+            import numpy as np
+
             mat = np.stack([from_blob(r["embedding"]) for r in rows])
             s = mat @ qv
             order = np.argsort(-s)[:60]
